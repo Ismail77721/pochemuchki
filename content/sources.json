@@ -1,0 +1,328 @@
+{
+  "S01": {
+    "citation": "Pope, R. M.; Fry, E. S. (1997). Absorption spectrum (380–700 nm) of pure water. II. Integrating cavity measurements. Applied Optics, 36(33), 8710–8723. https://doi.org/10.1364/AO.36.008710 ; https://pubmed.ncbi.nlm.nih.gov/18264420/ — аннотация; экспериментальный спектр поглощения.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://doi.org/10.1364/AO.36.008710",
+        "text": "Pope Robin M., Fry Edward S. (1997). Absorption spectrum (380–700 nm) of pure water II Integrating cavity measurements. Applied Optics 36, 8710."
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18264420/",
+        "text": "Pope RM, Fry ES. (1997). Absorption spectrum (380-700 nm) of pure water. II. Integrating cavity measurements. Appl Opt 36, 8710-8723."
+      }
+    ]
+  },
+  "S02": {
+    "citation": "Braun, C. L.; Smirnov, S. N. (1993). Why Is Water Blue? Journal of Chemical Education, 70(8), 612. https://doi.org/10.1021/ed070p612 — научная статья; собственный цвет воды.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://doi.org/10.1021/ed070p612",
+        "text": "Braun Charles L., Smirnov Sergei N. (1993). Why is water blue?. Journal of Chemical Education 70, 612."
+      }
+    ]
+  },
+  "S03": {
+    "citation": "Dietrich, A. M.; Burlingame, G. A. (2020). A review: The challenge, consensus, and confusion of describing odors and tastes in drinking water. Science of the Total Environment. https://pubmed.ncbi.nlm.nih.gov/31836233/ — аннотация; вкус и запах питьевой воды.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31836233/",
+        "text": "Dietrich AM, Burlingame GA. (2020). A review: The challenge, consensus, and confusion of describing odors and tastes in drinking water. Sci Total Environ 713, 135061."
+      }
+    ]
+  },
+  "S04": {
+    "citation": "Whelton, A. J. et al. (2007). Minerals in drinking water: impacts on taste and importance to consumer health. https://pubmed.ncbi.nlm.nih.gov/17489421/ — аннотация. Дополнительный обзор: Burlingame, G. A.; Dietrich, A. M.; Whelton, A. J. (2007). Understanding the basics of tap water taste. Journal AWWA, 99, 100–111. https://doi.org/10.1002/j.1551-8833.2007.tb07930.x .",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17489421/",
+        "text": "Whelton AJ, Dietrich AM, Burlingame GA, Schechs M, Duncan SE. (2007). Minerals in drinking water: impacts on taste and importance to consumer health. Water Sci Technol 55, 283-291."
+      },
+      {
+        "url": "https://doi.org/10.1002/j.1551-8833.2007.tb07930.x",
+        "text": "Burlingame Gary A., Dietrich Andrea M., Whelton Andrew J. (2007). Understanding the basics of tap water taste. Journal AWWA 99, 100-111."
+      }
+    ]
+  },
+  "S05": {
+    "citation": "Flowers, P.; Theopold, K.; Langley, R.; Robinson, W. R. (2019). Chemistry 2e. OpenStax, §10.2 Properties of Liquids. https://openstax.org/books/chemistry-2e/pages/10-2-properties-of-liquids — учебник; вязкость, когезия, адгезия, натяжение и капиллярность.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://openstax.org/books/chemistry-2e/pages/10-2-properties-of-liquids",
+        "text": "Flowers, P.; Theopold, K.; Langley, R.; Robinson, W. R. (2019). Chemistry 2e. OpenStax, §10.2 Properties of Liquids."
+      }
+    ]
+  },
+  "S06": {
+    "citation": "Ling, S. J.; Sanny, J.; Moebs, W. (2016). University Physics Volume 1. OpenStax, §14.7 Viscosity and Turbulence. https://openstax.org/books/university-physics-volume-1/pages/14-7-viscosity-and-turbulence — учебник; вязкость и перепад давления.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://openstax.org/books/university-physics-volume-1/pages/14-7-viscosity-and-turbulence",
+        "text": "Ling, S. J.; Sanny, J.; Moebs, W. (2016). University Physics Volume 1. OpenStax, §14.7 Viscosity and Turbulence."
+      }
+    ]
+  },
+  "S07": {
+    "citation": "Ling, S. J.; Sanny, J.; Moebs, W. (2016). University Physics Volume 1. OpenStax, §14.4 Archimedes’ Principle and Buoyancy. https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy — учебник; выталкивающая сила и равновесие.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy",
+        "text": "Ling, S. J.; Sanny, J.; Moebs, W. (2016). University Physics Volume 1. OpenStax, §14.4 Archimedes’ Principle and Buoyancy."
+      }
+    ]
+  },
+  "S08": {
+    "citation": "Biology 2e. OpenStax, §2.2 Water. https://openstax.org/books/biology-2e/pages/2-2-water — академический учебник; использовать исключительно физико-химический фрагмент о воде, водородных связях и льде. Это не разрешение на биологический раздел или иллюстрации учебника. Дополнительная профильная монография: Petrenko, V. F.; Whitworth, R. W. Physics of Ice, глава Ice Ih. Oxford University Press. https://academic.oup.com/book/8795/chapter-abstract/154931841 — библиографическая страница; точную пространственную модель проверить отдельно.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://openstax.org/books/biology-2e/pages/2-2-water",
+        "text": "Clark, M. A.; Choi, J.; Douglas, M. (2018). OpenStax. Biology 2e. OpenStax, §2.2 Water."
+      },
+      {
+        "url": "https://academic.oup.com/book/8795/chapter-abstract/154931841",
+        "text": "Petrenko, V. F.; Whitworth, R. W. Physics of Ice, глава Ice Ih. Oxford University Press."
+      }
+    ]
+  },
+  "S09": {
+    "citation": "Flowers, P.; Theopold, K.; Langley, R.; Robinson, W. R. (2019). OpenStax. Chemistry 2e, §10.1 Intermolecular Forces. https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces — учебник; межмолекулярные взаимодействия и водородные связи.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces",
+        "text": "Flowers, P.; Theopold, K.; Langley, R.; Robinson, W. R. (2019). OpenStax. Chemistry 2e, §10.1 Intermolecular Forces."
+      }
+    ]
+  },
+  "S10": {
+    "citation": "Ling, S. J.; Sanny, J.; Moebs, W. (2016). OpenStax. University Physics Volume 1, §14.1 Fluids, Density, and Pressure. https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure — учебник; плотность и гидростатика.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure",
+        "text": "Ling, S. J.; Sanny, J.; Moebs, W. (2016). OpenStax. University Physics Volume 1, §14.1 Fluids, Density, and Pressure."
+      }
+    ]
+  },
+  "S11": {
+    "citation": "Flowers, P.; Theopold, K.; Langley, R.; Robinson, W. R. (2019). OpenStax. Chemistry 2e, §10.3 Phase Transitions. https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions — учебник; фазовые переходы, теплота, давление пара.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions",
+        "text": "Flowers, P.; Theopold, K.; Langley, R.; Robinson, W. R. (2019). OpenStax. Chemistry 2e, §10.3 Phase Transitions."
+      }
+    ]
+  },
+  "S12": {
+    "citation": "Liefferink, R. W.; Hsia, F.-C.; Weber, B.; Bonn, D. (2021). Friction on Ice: How Temperature, Pressure, and Speed Control the Slipperiness of Ice. Physical Review X, 11, 011025. https://doi.org/10.1103/PhysRevX.11.011025 — страница научной статьи.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://doi.org/10.1103/PhysRevX.11.011025",
+        "text": "Liefferink Rinse W., Hsia Feng-Chun, Weber Bart, Bonn Daniel (2021). Friction on Ice: How Temperature, Pressure, and Speed Control the Slipperiness of Ice. Physical Review X 11, 011025."
+      }
+    ]
+  },
+  "S13": {
+    "citation": "Canale, L. et al. (2019). Nanorheology of Interfacial Water during Ice Gliding. Physical Review X, 9, 041025. https://doi.org/10.1103/PhysRevX.9.041025 — страница научной статьи; свойства тонкого межфазного слоя при скольжении.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://doi.org/10.1103/PhysRevX.9.041025",
+        "text": "Canale L., Comtet J., Niguès A., Cohen C., Clanet C., Siria A., Bocquet L. (2019). Nanorheology of Interfacial Water during Ice Gliding. Physical Review X 9, 041025."
+      }
+    ]
+  },
+  "S14": {
+    "citation": "Winter Limnology: How do Hydrodynamics and Biogeochemistry Shape Ecosystems Under Ice? (2021). Journal of Geophysical Research: Biogeosciences. https://doi.org/10.1029/2020JG006237 — научный обзор, зимнее расслоение. Использовать только физическую часть.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://doi.org/10.1029/2020JG006237",
+        "text": "Jansen Joachim, MacIntyre Sally, Barrett David C., Chin Yu‐Ping, Cortés Alicia, Forrest Alexander L., Hrycik Allison R., Martin Rosemary, McMeans Bailey C., Rautio Milla, Schwefel Robert (2021). Winter Limnology: How do Hydrodynamics and Biogeochemistry Shape Ecosystems Under Ice?. Journal of Geophysical Research: Biogeosciences 126, e2020JG006237."
+      }
+    ]
+  },
+  "S15": {
+    "citation": "A New Thermal Categorization of Ice-Covered Lakes (2021). Geophysical Research Letters. https://doi.org/10.1029/2020GL091374 — научная статья, различия температурных профилей озёр.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://doi.org/10.1029/2020GL091374",
+        "text": "Yang, B., Wells, M. G., McMeans, B. C., Dugan, H. A., Rusak, J. A., Weyhenmeyer, G. A., et al. (2021). A New Thermal Categorization of Ice-Covered Lakes. Geophysical Research Letters, 48, e2020GL091374."
+      }
+    ]
+  },
+  "S16": {
+    "citation": "Flowers, P.; Theopold, K.; Langley, R.; Robinson, W. R. (2019). OpenStax. Chemistry 2e, §11.4 Colligative Properties. https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties — учебник; понижение температуры замерзания.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties",
+        "text": "Flowers, P.; Theopold, K.; Langley, R.; Robinson, W. R. (2019). OpenStax. Chemistry 2e, §11.4 Colligative Properties."
+      }
+    ]
+  },
+  "S17": {
+    "citation": "Flowers, P.; Theopold, K.; Langley, R.; Robinson, W. R. (2019). OpenStax. Chemistry 2e, §11.1 The Dissolution Process. https://openstax.org/books/chemistry-2e/pages/11-1-the-dissolution-process — учебник; растворение ионов, межмолекулярные взаимодействия.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://openstax.org/books/chemistry-2e/pages/11-1-the-dissolution-process",
+        "text": "Flowers, P.; Theopold, K.; Langley, R.; Robinson, W. R. (2019). OpenStax. Chemistry 2e, §11.1 The Dissolution Process."
+      }
+    ]
+  },
+  "S18": {
+    "citation": "Carte, A. E. (1961). Air Bubbles in Ice. Proceedings of the Physical Society, 77, 757–768. https://doi.org/10.1088/0370-1328/77/3/327 — аннотация; выделение воздуха и влияние скорости замерзания.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://doi.org/10.1088/0370-1328/77/3/327",
+        "text": "Carte A E (1961). Air Bubbles in Ice. Proceedings of the Physical Society 77, 757-768."
+      }
+    ]
+  },
+  "S19": {
+    "citation": "Flowers, P.; Theopold, K.; Langley, R.; Robinson, W. R. (2019). OpenStax. Chemistry 2e, §11.5 Colloids. https://openstax.org/books/chemistry-2e/pages/11-5-colloids — учебник; рассеяние на дисперсных частицах (общий принцип). Для точного моделирования пузырьков льда дополнительно сверить профильную оптику, не считать модель коллоидов количественной моделью льда.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://openstax.org/books/chemistry-2e/pages/11-5-colloids",
+        "text": "Flowers, P.; Theopold, K.; Langley, R.; Robinson, W. R. (2019). OpenStax. Chemistry 2e, §11.5 Colloids."
+      }
+    ]
+  },
+  "S20": {
+    "citation": "Flowers, P.; Theopold, K.; Langley, R.; Robinson, W. R. (2019). OpenStax. Chemistry 2e, §11.3 Solubility. https://openstax.org/books/chemistry-2e/pages/11-3-solubility — учебник; растворимость газа и сахара в зависимости от температуры. Дополнительно к WATER-09: On the shape of air bubbles trapped in ice (2025), оригинальная научная статья https://pmc.ncbi.nlm.nih.gov/articles/PMC11912453/ — доступный текст, рост и захват пузырьков.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://openstax.org/books/chemistry-2e/pages/11-3-solubility",
+        "text": "Flowers, P.; Theopold, K.; Langley, R.; Robinson, W. R. (2019). OpenStax. Chemistry 2e, §11.3 Solubility."
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11912453/",
+        "text": "Thiévenaz V, Meijer JG, Lohse D, Sauret A. (2025). On the shape of air bubbles trapped in ice. Proc Natl Acad Sci U S A 122, e2415027122."
+      }
+    ]
+  },
+  "S21": {
+    "citation": "Chen, A. S.-H.; Morris, S. W. (2011). Experiments on the morphology of icicles. Physical Review E, 83, 026307. https://doi.org/10.1103/PhysRevE.83.026307 — страница статьи; условия роста сосулек и их форма.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://doi.org/10.1103/PhysRevE.83.026307",
+        "text": "Chen Antony Szu-Han, Morris Stephen W. (2011). Experiments on the morphology of icicles. Physical Review E 83, 026307."
+      }
+    ]
+  },
+  "S22": {
+    "citation": "College Physics 2e. OpenStax, §13.6 Humidity, Evaporation, and Boiling. https://openstax.org/books/college-physics-2e/pages/13-6-humidity-evaporation-and-boiling — учебник; испарение, точка росы, давление пара и кипение.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://openstax.org/books/college-physics-2e/pages/13-6-humidity-evaporation-and-boiling",
+        "text": "Urone, P. P.; Hinrichs, R. (2022). OpenStax. College Physics 2e. OpenStax, §13.6 Humidity, Evaporation, and Boiling."
+      }
+    ]
+  },
+  "S23": {
+    "citation": "College Physics 2e, §14.3 Phase Change and Latent Heat. https://openstax.org/books/college-physics-2e/pages/14-3-phase-change-and-latent-heat — учебник; теплота фазовых переходов.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://openstax.org/books/college-physics-2e/pages/14-3-phase-change-and-latent-heat",
+        "text": "Urone, P. P.; Hinrichs, R. (2022). OpenStax. College Physics 2e, §14.3 Phase Change and Latent Heat."
+      }
+    ]
+  },
+  "S24": {
+    "citation": "On the shape of giant soap bubbles (2017). Научная статья, полный текст в PubMed Central: https://pmc.ncbi.nlm.nih.gov/articles/PMC5347548/ — минимизация площади поверхности и влияние тяжести.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5347548/",
+        "text": "Cohen C, Darbois Texier B, Reyssat E, Snoeijer JH, Quéré D, Clanet C. (2017). On the shape of giant soap bubbles. Proc Natl Acad Sci U S A 114, 2515-2519."
+      }
+    ]
+  },
+  "S26": {
+    "citation": "A Superficial Overview of Detergency (2006). Journal of Chemical Education, 83, 1147. https://doi.org/10.1021/ed083p1147 — научная статья; смачивание, адгезия, удаление загрязнений.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://doi.org/10.1021/ed083p1147",
+        "text": "Poce-Fatou J. A. (2006). A Superficial Overview of Detergency. Journal of Chemical Education 83, 1147."
+      }
+    ]
+  },
+  "S27": {
+    "citation": "Flowers, P.; Theopold, K.; Langley, R.; Robinson, W. R. (2019). OpenStax. Chemistry 2e, §11.2 Electrolytes. https://openstax.org/books/chemistry-2e/pages/11-2-electrolytes — дополнительный раздел учебника, проверить непосредственно при финальной сверке.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://openstax.org/books/chemistry-2e/pages/11-2-electrolytes",
+        "text": "Flowers, P.; Theopold, K.; Langley, R.; Robinson, W. R. (2019). OpenStax. Chemistry 2e, §11.2 Electrolytes."
+      }
+    ]
+  },
+  "S28": {
+    "citation": "CK-12, Introductory Chemistry, §16.2 Rate of Dissolution. https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_%28CK-12%29/16%3A_Solutions/16.02%3A_Rate_of_Dissolving — учебный раздел; температура, площадь и перемешивание. Для релиза подтвердить статус академического учебника либо заменить профильной рецензируемой публикацией; S20 не подменяет источник о скорости растворения.",
+    "status": "pending",
+    "entries": [
+      {
+        "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_%28CK-12%29/16%3A_Solutions/16.02%3A_Rate_of_Dissolving",
+        "text": "CK-12, Introductory Chemistry, §16.2 Rate of Dissolution."
+      }
+    ]
+  },
+  "S31": {
+    "citation": "Surfactants for hard-surface cleaning: Mechanisms of solid soil removal (1986). Journal of the American Oil Chemists’ Society. https://doi.org/10.1007/BF02645756 — страница научной статьи; механизм удаления загрязнений.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://doi.org/10.1007/BF02645756",
+        "text": "Cox Michael F. (1986). Surfactants for hard‐surface cleaning: Mechanisms of solid soil removal. Journal of the American Oil Chemists' Society 63, 559-565."
+      }
+    ]
+  },
+  "S32": {
+    "citation": "Earle, S. Physical Geology, 2nd edition, §18.4 Ocean Water. BCcampus Open Education. https://opentextbc.ca/physicalgeology2ed/chapter/18-4-ocean-water/ — академический учебник; речной перенос ионов, испарение, солёность. Для массовых единиц использовать дополнительно S33.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://opentextbc.ca/physicalgeology2ed/chapter/18-4-ocean-water/",
+        "text": "Earle, S. Physical Geology, 2nd edition, §18.4 Ocean Water. BCcampus Open Education."
+      }
+    ]
+  },
+  "S33": {
+    "citation": "Introduction to Oceanography, §5.3 Salinity Patterns. CCBC open textbook. https://opencontent.ccbcmd.edu/ccardona2023oceanography/chapter/5-3-salinity-patterns/ — учебник; солёность, речной сток и время пребывания ионов. Проверить авторство, издание и раздел о составе морской воды при итоговой сверке.",
+    "status": "editorial",
+    "entries": [
+      {
+        "url": "https://opencontent.ccbcmd.edu/ccardona2023oceanography/chapter/5-3-salinity-patterns/",
+        "text": "Introduction to Oceanography, §5.3 Salinity Patterns. CCBC open textbook."
+      }
+    ]
+  },
+  "S34": {
+    "entries": [
+      {
+        "text": "Arapov Denis V., Kuritsyn Vladimir A., Petrov Sergey M., Podgornova Nadezhda M. (2022). Simulation of the rate of dissolution of sucrose crystals. Journal of Food Engineering, 318, 110887.",
+        "url": "https://doi.org/10.1016/j.jfoodeng.2021.110887"
+      }
+    ],
+    "status": "editorial",
+    "citation": "Arapov Denis V., Kuritsyn Vladimir A., Petrov Sergey M., Podgornova Nadezhda M. (2022). Simulation of the rate of dissolution of sucrose crystals. Journal of Food Engineering, 318, 110887."
+  }
+}
