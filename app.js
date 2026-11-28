@@ -1,4 +1,6 @@
 import { mountModel } from "./models.js";
+import { lessonDiagram, mountDiagram } from "./diagrams.js";
+import { setupSound, play, stopSound, setVolume } from "./sound.js";
 const main = document.querySelector("main"),
   nav = document.querySelector("nav"),
   dialog = document.querySelector("dialog");
@@ -46,7 +48,7 @@ const saved = read("favorites", []),
   favorites = new Set(Array.isArray(saved) ? saved : []);
 const storedPrefs = read("settings", {});
 const prefs = {
-  sound: storedPrefs.sound === true,
+  sound: storedPrefs.sound !== false,
   volume: Number.isFinite(storedPrefs.volume)
     ? Math.max(0, Math.min(100, storedPrefs.volume))
     : 50,
@@ -81,26 +83,12 @@ function notice(message) {
   if (!dialog.open) dialog.showModal();
 }
 function showSources(a) {
-  document.querySelector("#dialog-content").innerHTML =
-    "<h2>Научные источники</h2><p>Для взрослых · " +
-    (a.reviewStatus === "editorial-draft" ? "Редакционный черновик" : "Статус: " + esc(a.reviewStatus)) +
-    "</p><p>Дата сверки по контент-плану: " + esc(a.sourceCheckedAt.split("-").reverse().join(".")) + ".</p><ol>" +
-    a.sources
-      .flatMap((k) => {
-        let v = sources[k];
-        if (v.status === "pending") return [];
-        return v.entries.map(
-          (e) =>
-            "<li>" +
-            esc(e.text) +
-            ' <a href="' +
-            esc(e.url) +
-            '" target="_blank" rel="noopener noreferrer">Открыть источник ↗</a></li>',
-        );
-      })
-      .join("") +
-    "</ol>";
-  dialog.showModal();
+ const entries = a.sources.flatMap(k => sources[k]?.entries || []);
+ const seen=new Set();
+ const list=entries.filter(e=>!seen.has(e.url) && seen.add(e.url));
+ document.querySelector("#dialog-content").innerHTML="<h2>Научные источники</h2><p>Для взрослых · редакционный черновик</p>"+
+ (list.length?"<ol>"+list.map(e=>"<li>"+esc(e.text)+' <a href="'+esc(e.url)+'" target="_blank" rel="noopener noreferrer">Открыть источник ↗</a></li>').join("")+"</ol>":"<p>Библиография этой статьи проходит сверку.</p>");
+ dialog.showModal();
 }
 dialog.addEventListener("click", (event) => {
   const link = event.target.closest("a[href]");
@@ -203,27 +191,11 @@ function rows(list) {
     )
     .join("");
 }
-function home() {
-  const f = articles.get("WATER-04");
-  return (
-    '<header class="homehead">' +
-    icon("book") +
-    ' Детская энциклопедия</header><section class="hero"><h1>Почемучки</h1><div class="flourish"></div><p>Познавай мир, созданный Всевышним Аллахом</p>' +
-    go("Начать изучение " + icon("next"), "topics", "primary") +
-    "</section>" +
-    (f
-      ? go(
-          "<strong>" + esc(f.title) + "</strong>" + icon("next"),
-          "article/" + f.id,
-          "featured",
-        )
-      : "") +
-    '<div class="utilities">' +
-    go(icon("favorites") + " Избранное", "favorites", "utility") +
-    go(icon("settings") + " Настройки", "settings", "utility") +
-    "</div>" +
-    button("Выход", "exit", "exit")
-  );
+function home(){
+ return '<section class="front"><div class="frontTitle">'+icon('book')+'<h1>Почемучки</h1><p>Познавай мир, созданный<br>Всевышним Аллахом</p></div><img class="frontArt" src="assets/hero.webp" alt="Капля воды на зелёном листе увеличивает узор прожилок"></section><section class="frontMenu">'+go('Начать изучение '+icon('next'),'topics','primary lead')+'<div class="bookActions">'+go(icon('favorites')+' Избранное','favorites','utility')+go(icon('settings')+' Настройки','settings','utility')+'</div>'+button('Выход','exit','exit')+'</section>';
+}
+function catalogPage(){
+ return '<div class="topicMast"><button data-act="back" aria-label="Назад">'+icon('back')+'</button><h1>Темы</h1></div><section class="topicSheet">'+categories.map(c=>go('<img src="'+c.image+'" alt=""><span><strong>'+esc(c.title)+'</strong><small>'+c.items.length+' '+plural(c.items.length)+'</small></span>'+icon('next'),'list/'+c.id,'categoryTile')).join('')+'</section>';
 }
 function scienceModel(m) {
   return m
@@ -241,15 +213,11 @@ function scienceModel(m) {
     : "";
 }
 function article(a, cat) {
-  let fact = esc(caps(a.fact)).replace(/WATER-\d+/g, (k) =>
-    articles.has(k)
-      ? go(esc(articles.get(k).title), "article/" + k, "link")
-      : k,
-  );
+  let fact = linkText(caps(a.fact));
   return (
     header(
       cat.title,
-      button(
+      star(a.id) + button(
         '<b>i</b><span class="vhide">Научные источники</span>',
         "sources",
         "round info",
@@ -259,24 +227,26 @@ function article(a, cat) {
     esc(a.title) +
     '</h1><img class="cover" src="' +
     esc(a.image) +
-    '" alt=""><div class="reflection">' +
+    '" alt="">' + (a.reflection ? '<div class="reflection">' +
     icon("spark") +
     "<p>" +
     esc(a.reflection) +
-    '</p></div><section class="reading">' +
-    a.body.map((s) => "<p>" + esc(s) + "</p>").join("") +
+    '</p></div>' : '') + (a.summary ? '<p class="summary">'+esc(a.summary)+'</p>' : '') + '<section class="reading">' +
+    a.body.map((s) => "<p>" + linkText(s) + "</p>").join("") +
     "</section>" +
+    (phenomena[a.id] ? button("▷ "+phenomena[a.id][1],"phenomenon","light ear") : "") +
+    lessonDiagram(a.id) +
     [a.model, ...(a.extraModels || [])].map(scienceModel).join("") +
     '<aside class="fact"><h2>Интересный факт</h2><p>' +
     fact +
     "</p></aside>" +
     go("Проверь себя " + icon("next"), "quiz/" + a.id, "primary wide") +
     '<div class="actions">' +
-    star(a.id) +
     go("К вопросам", "list/" + cat.id) +
     "</div>"
   );
 }
+function linkText(s){return esc(s).replace(/\b[A-Z]+-\d{2}\b/g,k=>articles.has(k)?go(esc(articles.get(k).title),"article/"+k,"link"):k)}
 function quiz(a) {
   let q = a.quiz,
     done = chosen !== null;
@@ -328,7 +298,7 @@ function settings() {
     prefs.volume +
     '%</output></label><input id="volume" type="range" min="0" max="100" value="' +
     prefs.volume +
-    '"><p class="sub">В этой версии занятия проходят в тишине.</p></div><p class="sub">Почемучки · 0.1.0 · Закрытое тестирование</p>'
+    '"></div><h2>Экран</h2>'+button(fullscreenLabel(),"display","light wide")+'<p class="sub">Почемучки · 0.2.0-beta.1 · Закрытое тестирование</p>'
   );
 }
 function render() {
@@ -349,33 +319,12 @@ function render() {
   if (closing && previous === route && !s.modal) return;
   dispose();
   dispose = () => {};
-  if (previous !== route) chosen = null;
+  if (previous !== route) { chosen = null; stopSound("phenomenon"); }
   previous = route;
   let body,
     tab = page;
   switch (page) {
-    case "topics":
-      body =
-        header("") +
-        "<h1>Все темы</h1>" +
-        categories
-          .map((c) =>
-            go(
-              '<img src="' +
-                esc(c.image) +
-                '" alt=""><div><small>' +
-                c.items.length +
-                " " +
-                plural(c.items.length) +
-                "</small><b>" +
-                esc(c.title) +
-                "</b></div>",
-              "list/" + c.id,
-              "cat",
-            ),
-          )
-          .join("");
-      break;
+    case "topics": body=catalogPage(); break;
     case "list":
       if (!cat) break;
       tab = "topics";
@@ -427,6 +376,7 @@ function render() {
       tab = "home";
   }
   main.innerHTML = body || home();
+  if(page==="article" && a) mountDiagram(main,a.id);
   main.focus({ preventScroll: true });
   nav.hidden = page === "exit";
   nav.style.display = nav.hidden ? "none" : "";
@@ -490,6 +440,10 @@ document.addEventListener("click", (e) => {
         back();
       } else navigate("article/" + route.split("/")[1]);
       break;
+    case "phenomenon":
+      if(!prefs.sound || !prefs.volume) notice("Чтобы услышать явление, включите звук и увеличьте громкость в настройках."); else play(phenomena[route.split("/")[1]][0],true,b);break;
+    case "display":
+      toggleDisplay();break;
     case "exit":
       if (inside) tg.close();
       else navigate("exit");
@@ -503,6 +457,7 @@ main.addEventListener("input", (e) => {
   } else if (e.target.id === "sound") prefs.sound = e.target.checked;
   else return;
   write("settings", prefs);
+  setVolume(prefs);
 });
 window.addEventListener("popstate", render);
 window.addEventListener("pagehide", remember);
@@ -520,6 +475,30 @@ if (inside) {
       window.dispatchEvent(new Event("app-pause")),
     );
 }
+const phenomena = {
+ "WATER-03":["stream","Послушать течение воды"],"WATER-11":["boil","Послушать кипение"],"WATER-12":["boil","Послушать кипение"],
+ ...Object.fromEntries([8,9,10,11].map(n=>["AIR-"+String(n).padStart(2,"0"),["wind","Послушать ветер"]])),
+ ...Object.fromEntries([18,19,20,21].map(n=>["AIR-"+n,["rain","Послушать дождь"]])),
+ "AIR-35":["thunder","Послушать гром"],"AIR-36":["thunder","Послушать гром"]
+};
+setupSound(prefs);
+const nativeFull=inside && tg.isVersionAtLeast("8.0");
+function fullscreenLabel(){
+ if(nativeFull)return tg.isFullscreen?"Выйти из полного экрана":"На весь экран";
+ if(document.fullscreenElement)return "Выйти из полного экрана";
+ return "На весь экран";
+}
+async function toggleDisplay(){
+ try{
+ if(nativeFull){tg.isFullscreen?tg.exitFullscreen():tg.requestFullscreen();return;}
+ if(document.fullscreenElement)await document.exitFullscreen();
+ else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();
+ else {if(inside)tg.expand();notice("Приложение использует всю высоту, доступную в этом окне.");}
+ }catch{notice("Полноэкранный режим здесь недоступен.");}
+}
+function syncDisplay(){const b=main.querySelector('[data-act="display"]');if(b)b.textContent=fullscreenLabel()}
+document.addEventListener("fullscreenchange",syncDisplay);
+if(nativeFull){tg.onEvent("fullscreenChanged",syncDisplay);tg.onEvent("fullscreenFailed",()=>notice("Telegram оставил приложение в развёрнутом окне."));}
 async function load(url) {
   const r = await fetch(url);
   if (!r.ok) throw Error(url);
@@ -528,7 +507,7 @@ async function load(url) {
 try {
   [categories, sources] = await Promise.all([
     load("content/catalog.json"),
-    load("content/sources.json"),
+    load("content/published-sources.json"),
   ]);
   await Promise.all(
     categories.map(async (c) => {

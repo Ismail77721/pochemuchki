@@ -3,6 +3,66 @@
     "id": "water",
     "title": "Вода и её свойства",
     "file": "water.json",
-    "image": "assets/WATER-03.webp"
+    "image": "assets/water.webp"
+  },
+  {
+    "id": "air",
+    "title": "Воздух и погода",
+    "file": "air.json",
+    "image": "assets/air.webp"
+  },
+  {
+    "id": "light",
+    "title": "Свет и цвет",
+    "file": "light.json",
+    "image": "assets/light.webp"
+  },
+  {
+    "id": "earth",
+    "title": "Земля и природа",
+    "file": "earth.json",
+    "image": "assets/earth.webp"
+  },
+  {
+    "id": "space",
+    "title": "Космос",
+    "file": "space.json",
+    "image": "assets/space.webp"
+  },
+  {
+    "id": "mat",
+    "title": "Вещества и материалы",
+    "file": "mat.json",
+    "image": "assets/mat.webp"
+  },
+  {
+    "id": "snd",
+    "title": "Звук",
+    "file": "snd.json",
+    "image": "assets/snd.webp"
+  },
+  {
+    "id": "heat",
+    "title": "Огонь и тепло",
+    "file": "heat.json",
+    "image": "assets/heat.webp"
+  },
+  {
+    "id": "byt",
+    "title": "Наука вокруг нас",
+    "file": "byt.json",
+    "image": "assets/byt.webp"
+  },
+  {
+    "id": "tech",
+    "title": "Техника вокруг нас",
+    "file": "tech.json",
+    "image": "assets/tech.webp"
+  },
+  {
+    "id": "myth",
+    "title": "Мифы и заблуждения",
+    "file": "myth.json",
+    "image": "assets/myth.webp"
   }
 ]
