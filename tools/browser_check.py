@@ -41,7 +41,8 @@ with sync_playwright() as engine:
     for(const a of items){await new Promise(r=>setTimeout(r,25));const f=document.createElement('iframe');f.width=375;f.height=812;f.src='./index.html#/article/'+a.id;document.querySelector('iframe').replaceWith(f);await new Promise(r=>f.onload=r);doc=f.contentDocument;win=f.contentWindow;while(!doc.querySelector('.cover'))await wait(10);check(doc.querySelector('h1').textContent===a.title,a.id);
     await doc.querySelector('.cover').decode();
     for(const m of doc.querySelectorAll('.model')){const before=m.querySelector('canvas').toDataURL();m.querySelector('input').value=.7;m.querySelector('input').dispatchEvent(new Event('input'));models++;}
-    if(doc.querySelector('.stepNext')){doc.querySelector('.stepNext').click();check(doc.querySelectorAll('.sequence li:not([hidden])').length===1,a.id);step++;}
+    check(!doc.querySelector('.sequence,.stepNext'),a.id);
+    if(a.id==='MAT-11'){doc.querySelector('.flip').click();check(doc.querySelector('.result').textContent.includes('отталкиваются'),a.id)}
     const input=doc.querySelector('.diagram input');if(input){input.value=input.max;input.dispatchEvent(new Event('input'));check(doc.querySelector('.result').textContent,a.id);sims++}
     click('sources');check(doc.querySelector('dialog').open,a.id);if(!doc.querySelector('dialog li'))empty++;
     doc.querySelector('#dismiss').click();await new Promise(resolve=>{win.addEventListener('popstate',resolve,{once:true})});

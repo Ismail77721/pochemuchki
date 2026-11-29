@@ -223,7 +223,7 @@ function article(a, cat) {
         "round info",
       ),
     ) +
-    "<h1>" +
+    '<h1 class="article-title">' +
     esc(a.title) +
     '</h1><img class="cover" src="' +
     esc(a.image) +
@@ -246,7 +246,13 @@ function article(a, cat) {
     "</div>"
   );
 }
-function linkText(s){return esc(s).replace(/\b[A-Z]+-\d{2}\b/g,k=>articles.has(k)?go(esc(articles.get(k).title),"article/"+k,"link"):k)}
+function linkText(s){
+ return esc(s).replace(/\b([A-Z]+-\d{2})\b(\.)?/g,(original,id,period)=>{
+  const target=articles.get(id);if(!target)return original;
+  const label=esc(target.title);
+  return '<a class="article-link" data-act="go/article/'+id+'" href="#/article/'+id+'">'+label+'</a>'+ (period && !/[?!.]$/.test(label)?".":"");
+ });
+}
 function quiz(a) {
   let q = a.quiz,
     done = chosen !== null;
@@ -298,7 +304,7 @@ function settings() {
     prefs.volume +
     '%</output></label><input id="volume" type="range" min="0" max="100" value="' +
     prefs.volume +
-    '"></div><h2>Экран</h2>'+button(fullscreenLabel(),"display","light wide")+'<p class="sub">Почемучки · 0.2.0-beta.1 · Закрытое тестирование</p>'
+    '"></div><h2>Экран</h2>'+button(fullscreenLabel(),"display","light wide")+'<p class="sub">Почемучки · 0.2.0-beta.2 · Закрытое тестирование</p>'
   );
 }
 function render() {
@@ -376,7 +382,15 @@ function render() {
       tab = "home";
   }
   main.innerHTML = body || home();
-  if(page==="article" && a) mountDiagram(main,a.id);
+  if(page==="article" && a){
+    mountDiagram(main,a.id);
+    const cover=main.querySelector(".cover");
+    function sizeCover(){
+      const density=Math.max(1,window.devicePixelRatio||1);
+      cover.style.setProperty("--detail-width",Math.floor(cover.naturalWidth/density)+"px");
+    }
+    if(cover.complete && cover.naturalWidth)sizeCover();else cover.addEventListener("load",sizeCover,{once:true});
+  }
   main.focus({ preventScroll: true });
   nav.hidden = page === "exit";
   nav.style.display = nav.hidden ? "none" : "";
@@ -408,6 +422,7 @@ function plural(n) {
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-act]");
   if (!b) return;
+  if(b.matches("a.article-link")){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();}
   const [cmd, ...parts] = b.dataset.act.split("/"),
     id = parts.join("/");
   switch (cmd) {
@@ -534,3 +549,10 @@ try {
   main.innerHTML =
     '<h1>Не удалось открыть книгу</h1><p>Проверьте подключение и обновите страницу.</p><button class="primary" onclick="location.reload()">Повторить</button>';
 }
+
+function updateVisibleHeight(){
+ const viewport=window.visualViewport;
+ if(viewport && viewport.scale===1)document.documentElement.style.setProperty("--visible-height",Math.floor(viewport.height)+"px");
+}
+window.visualViewport?.addEventListener("resize",updateVisibleHeight);
+updateVisibleHeight();
